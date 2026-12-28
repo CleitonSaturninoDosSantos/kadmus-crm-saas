@@ -6,13 +6,13 @@
 
 ## Como duas operações comerciais podem usar o mesmo CRM sem compartilhar suas carteiras?
 
-Desenhei o CRM para equipes que acompanham contatos, responsáveis e etapas de negociação. Cada organização precisa consultar sua carteira e preservar o histórico dos atendimentos sem misturar registros de outras operações.
+Desenhei a arquitetura do CRM Kadmus para equipes de vendas que precisam acompanhar contatos, responsáveis e negociações em uma aplicação compartilhada. Meu principal desafio foi definir como cada organização poderia consultar apenas a própria carteira.
 
 ### Minha contribuição
 
-Estruturei a arquitetura de um CRM SaaS multi-tenant para gestão de leads. O desenho considera uma interface em JavaScript, uma API REST em Java com Spring Boot e autenticação com JWT. O repositório apresenta a arquitetura conceitual e cenários de validação. O código-fonte completo do produto não faz parte desta publicação.
+Propus uma interface em JavaScript e uma API REST em Java com Spring Boot. No desenho, uso JWT para autenticação e trato a autorização de acesso a cada carteira como uma decisão separada. Aqui apresento o modelo conceitual e os cenários de validação. O código completo do produto não está publicado neste repositório.
 
-### Como a solução funciona
+### Como separei as carteiras
 
 ```mermaid
 flowchart LR
@@ -23,11 +23,11 @@ flowchart LR
  D -->|Não| F[Recusar operação]
 ```
 
-O modelo separa a identidade da pessoa, a organização à qual pertence e o responsável pelo lead. A API deve verificar o vínculo do usuário com a organização antes de consultar ou alterar registros. A mesma regra precisa valer para listagens, relatórios e exportações.
+Separei três informações no modelo — a identidade do usuário, a organização à qual ele pertence e o responsável pelo contato. Na API, eu verificaria o vínculo com a organização antes de consultar ou alterar um registro. Aplicaria a mesma regra às listagens, aos relatórios e às exportações.
 
 ### Como eu validaria
 
-Criaria duas organizações fictícias, cada uma com um contato de mesmo número. Ao consultar esse número, cada equipe deve receber apenas o registro da própria carteira. Um usuário sem vínculo deve ter a consulta recusada. A simulação ilustra os resultados esperados e não comprova a segurança de uma implementação.
+Na demonstração, usei duas carteiras fictícias com um contato de número 42 em cada uma. Espero que a equipe A veja apenas A/42 e a equipe B veja apenas B/42. Para um usuário sem vínculo, espero que a consulta seja recusada. Para validar o isolamento em uma implementação real, eu repetiria esses testes diretamente na API.
 
 [Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#saas) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
 
@@ -35,6 +35,6 @@ Criaria duas organizações fictícias, cada uma com um contato de mesmo número
 
 **Multi-tenant CRM · Product architecture**
 
-I designed a CRM architecture for separate sales organizations using a shared application. The proposed stack includes JavaScript, Java, Spring Boot, REST and JWT. This case study illustrates tenant boundaries with fictional examples. It does not include a production backend.
+I designed a shared CRM for sales teams that need separate customer records. I proposed a JavaScript interface and a Java Spring Boot REST API. I use two fictional contacts with the same ID to explain how access should depend on organization membership. This design study does not include a production backend.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#saas) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
