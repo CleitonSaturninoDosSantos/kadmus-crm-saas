@@ -50,3 +50,10 @@ Para verificar essas regras em um sistema implementado, eu repetiria os testes n
 I designed a shared CRM for sales teams that manage separate customer portfolios. I mapped the responsibilities of a JavaScript interface, a Java Spring Boot REST API and JWT authentication. I use the same fictional contact number in two organizations to explain why the API must check membership. This repository presents the design and simulated outcomes.
 
 [Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#saas) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
+
+## Documentação técnica
+
+- [Arquitetura conceitual](docs/architecture.md) — autenticação JWT, membership, contexto de tenant e isolamento de dados.
+- [Plano de validação](docs/validation-plan.md) — matriz de testes cross-tenant e critérios de aceite.
+
+**Maturidade:** estudo de arquitetura. Backend, banco e testes reais de isolamento ainda não estão implementados neste repositório.
