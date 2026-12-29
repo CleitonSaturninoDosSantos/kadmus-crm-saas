@@ -1,4 +1,7 @@
-# CRM Kadmus · Como separei as carteiras no desenho do sistema
+[![CRM Kadmus SaaS · Cleiton Saturnino](capa.svg)](https://cleitonsaturninodossantos.github.io/#saas)
+
+# Como separei as carteiras no desenho do CRM Kadmus
+
 
 [Simulação](https://cleitonsaturninodossantos.github.io/#saas) · [Arquitetura](docs/architecture.md) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [English](#english)
 
@@ -47,3 +50,7 @@ Entreguei o desenho da arquitetura, as regras e uma demonstração em JavaScript
 ## English
 
 I designed a shared CRM for sales teams based on my own experience following up with customers. I used the same contact number in two companies to explain why I would check membership in the API. I documented a proposed JavaScript interface, a Spring Boot REST API and JWT authentication. My [browser demo](https://cleitonsaturninodossantos.github.io/?lang=en#saas) illustrates the access rules with fictional records. I have yet to implement the backend.
+
+---
+
+[← INPLANTA AI SDR](https://github.com/CleitonSaturninoDosSantos/inplanta-ai-sdr) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [AWS Cloud Labs →](https://github.com/CleitonSaturninoDosSantos/aws-cloud-labs)
