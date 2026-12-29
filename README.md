@@ -1,59 +1,49 @@
-# CRM Kadmus
+# CRM Kadmus · Como separei as carteiras no desenho do sistema
 
-**Arquitetura de produto · SaaS multi-tenant**
+[Simulação](https://cleitonsaturninodossantos.github.io/#saas) · [Arquitetura](docs/architecture.md) · [Meu perfil](https://github.com/CleitonSaturninoDosSantos) · [English](#english)
 
-[Cleiton Saturnino dos Santos](https://github.com/CleitonSaturninoDosSantos) · [Simulação interativa](https://cleitonsaturninodossantos.github.io/#saas) · [English](#english)
+Na área comercial, quando eu retomava uma negociação, precisava saber quem tinha atendido a pessoa, o que já havia sido conversado e qual era o próximo passo. Foi dessa rotina que tirei a ideia para o **CRM Kadmus**, um estudo de produto para equipes comerciais que acompanham leads.
 
-## Como eu separaria as carteiras de duas equipes no mesmo CRM?
+Quis entender como atender duas empresas na mesma aplicação sem misturar as carteiras. Para explicar o problema, dei o número **42** a dois contatos fictícios. Um pertence à empresa A e o outro à B. Quando alguém abre a ficha 42, qual delas eu devo mostrar?
 
-Ao desenhar o CRM Kadmus, parti de uma situação que conheço do trabalho comercial. Para dar continuidade a uma negociação, preciso saber quem atende o cliente, o que já foi conversado e qual é o próximo passo. Quando várias empresas usam a mesma aplicação, tenho uma pergunta a mais. A qual empresa pertence esse atendimento?
+## A decisão que orientou meu desenho
 
-### Minha contribuição no projeto Kadmus
+Defini que a chave do contato inclui a organização. Também defini que o serviço precisa verificar o vínculo de quem consulta com a empresa escolhida. Assim, consigo usar a mesma regra para uma ficha individual, uma atualização e a exportação de uma lista.
 
-Trabalhei no desenho da arquitetura de um **CRM SaaS multi-tenant** para gestão de leads. Nesse modelo, várias organizações usam a mesma aplicação e cada uma tem sua própria carteira. Minha contribuição documentada aqui é a definição dos componentes e das regras de acesso. O repositório contém o estudo de arquitetura e uma simulação com dados fictícios.
+~~~mermaid
+flowchart TD
+ A[Interface em JavaScript] --> B[API REST em Java e Spring Boot]
+ B --> C[Verificar identidade e vínculo]
+ C --> D{Operação permitida?}
+ D -->|Sim| E[Buscar o contato na organização autorizada]
+ D -->|Não| F[Recusar sem devolver dados]
+~~~
 
-### Como distribuí as responsabilidades no desenho
-
-| Componente | Decisão que tomei | Por que escolhi esse caminho |
-| --- | --- | --- |
-| Interface em JavaScript | Separei a tela de atendimento da lógica de acesso aos dados. | O vendedor precisa consultar os contatos e acompanhar a negociação em uma mesma interface. |
-| API REST em Java com Spring Boot | Concentrei na API as regras para consultar e alterar contatos. | Quero aplicar a mesma regra quando a solicitação vier da tela, de um relatório ou de uma integração. |
-| Autenticação com JWT | Previ a validação da identidade na API e uma verificação separada do vínculo do usuário com a organização. | Saber quem entrou no sistema é apenas o primeiro passo para decidir quais registros essa pessoa pode consultar. |
-
-```mermaid
-flowchart LR
- A[Interface JavaScript] --> B[API REST em Spring Boot]
- B --> C[Validar identidade e organização]
- C --> D{Acesso permitido?}
- D -->|Sim| E[Consultar carteira da organização]
- D -->|Não| F[Recusar operação]
-```
-
-### Como eu testaria a separação das carteiras
-
-Na simulação, dei o número 42 a dois contatos fictícios de organizações diferentes. Escolhi o mesmo número de propósito. Assim consigo mostrar por que uma consulta precisa levar em conta também a organização do usuário.
-
-| Quem consulta | Resposta que espero |
+| Componente que propus | Por que escolhi essa divisão |
 | --- | --- |
-| Usuário da organização A | Apenas o contato A/42 |
-| Usuário da organização B | Apenas o contato B/42 |
-| Usuário sem vínculo | Acesso recusado, sem dados de contato |
+| Interface em JavaScript | Quero que o vendedor consiga consultar o histórico e registrar a próxima ação na mesma tela. |
+| API REST em Java com Spring Boot | Concentrei aqui as regras de leitura, alteração e exportação para aplicá-las também às integrações. |
+| Autenticação com JWT e vínculo por organização | Separei a identificação do usuário da decisão sobre a carteira que ele pode consultar. |
+| Modelo de dados | Relacionei usuários, organizações, vínculos e leads. Deixei a escolha do banco em aberto. |
 
-Para verificar essas regras em um sistema implementado, eu repetiria os testes na API para leitura, alteração e exportação. A demonstração do portfólio ilustra o comportamento esperado. O backend completo e os testes de isolamento em produção estão fora do escopo deste repositório.
+## Como confiro o caso do contato 42
 
-[Explorar três cenários com dados simulados](https://cleitonsaturninodossantos.github.io/#saas) · [Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html)
+Na [simulação do meu portfólio](https://cleitonsaturninodossantos.github.io/#saas), altero apenas o contexto de quem está consultando. Mantive o número do contato igual nas três opções.
+
+| Quem seleciono | Resposta que espero |
+| --- | --- |
+| Pessoa vinculada à empresa A | Vejo somente A/42. |
+| Pessoa vinculada à empresa B | Vejo somente B/42. |
+| Pessoa sem vínculo | Recebo 403, sem os dados de contato. |
+
+O teste que eu faria em seguida é simples de descrever. Atualizaria o telefone de A/42, abriria B/42 e conferiria se o telefone original continuou lá. Depois repetiria a conferência em uma exportação.
+
+## Até onde avancei
+
+Entreguei o desenho da arquitetura, as regras e uma demonstração em JavaScript com dados fictícios. No [plano de validação](docs/validation-plan.md), detalhei os testes que quero fazer quando tiver a API e o banco implementados. Ainda não executei testes de isolamento em um servidor Spring Boot.
+
+[Código da demonstração](https://github.com/CleitonSaturninoDosSantos/cleitonsaturninodossantos.github.io/blob/main/index.html) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
 
 ## English
 
-**Multi-tenant CRM · Product architecture**
-
-I designed a shared CRM for sales teams that manage separate customer portfolios. I mapped the responsibilities of a JavaScript interface, a Java Spring Boot REST API and JWT authentication. I use the same fictional contact number in two organizations to explain why the API must check membership. This repository presents the design and simulated outcomes.
-
-[Try the interactive example](https://cleitonsaturninodossantos.github.io/?lang=en#saas) · [All five projects](https://github.com/CleitonSaturninoDosSantos) · [LinkedIn](https://www.linkedin.com/in/cleitonsaturnino/)
-
-## Documentação técnica
-
-- [Arquitetura conceitual](docs/architecture.md) — autenticação JWT, membership, contexto de tenant e isolamento de dados.
-- [Plano de validação](docs/validation-plan.md) — matriz de testes cross-tenant e critérios de aceite.
-
-**Maturidade:** estudo de arquitetura. Backend, banco e testes reais de isolamento ainda não estão implementados neste repositório.
+I designed a shared CRM for sales teams based on my own experience following up with customers. I used the same contact number in two companies to explain why I would check membership in the API. I documented a proposed JavaScript interface, a Spring Boot REST API and JWT authentication. My [browser demo](https://cleitonsaturninodossantos.github.io/?lang=en#saas) illustrates the access rules with fictional records. I have yet to implement the backend.
