@@ -34,4 +34,4 @@
 
 ## Evidência disponível e pendências
 
-A evidência atual é a documentação de arquitetura e a simulação de três situações no portfólio. Para afirmar isolamento seguro, será necessário implementar a API e demonstrar testes de integração com tenants separados. Até lá, este projeto deve ser apresentado como **arquitetura conceitual**, não como SaaS implementado.
+Além da simulação no portfólio, [testes locais em Python](../test_consulta.py) cobrem leitura e revogação em memória (TEN-01, 02, 03, 06 e 07). A identidade é uma entrada controlada do teste. Autenticação, persistência e isolamento na API permanecem pendentes. Para afirmar isolamento seguro, será necessário implementar a API e demonstrar testes de integração com tenants separados. Até lá, este projeto deve ser apresentado como **arquitetura conceitual**, não como SaaS implementado.

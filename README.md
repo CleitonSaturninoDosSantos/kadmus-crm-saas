@@ -39,6 +39,8 @@ Na [simulação do meu portfólio](https://cleitonsaturninodossantos.github.io/#
 | Pessoa vinculada à empresa B | Vejo somente B/42. |
 | Pessoa sem vínculo | Recebo 403, sem os dados de contato. |
 
+Implementei [um modelo de consulta em memória](consulta.py) e [testes locais](test_consulta.py) com duas carteiras fictícias. Para reproduzir, execute `python3 -m unittest -v` na raiz deste repositório. A consulta verifica o vínculo antes de procurar o contato. Uma pessoa sem permissão recebe a mesma recusa para um ID existente ou ausente. Ao remover o vínculo, a próxima consulta também é recusada.
+
 O teste que eu faria em seguida é simples de descrever. Atualizaria o telefone de A/42, abriria B/42 e conferiria se o telefone original continuou lá. Depois repetiria a conferência em uma exportação.
 
 ## Até onde avancei
@@ -49,7 +51,7 @@ Entreguei o desenho da arquitetura, as regras e uma demonstração em JavaScript
 
 ## English
 
-I designed a shared CRM for sales teams based on my own experience following up with customers. I used the same contact number in two companies to explain why I would check membership in the API. I documented a proposed JavaScript interface, a Spring Boot REST API and JWT authentication. My [browser demo](https://cleitonsaturninodossantos.github.io/?lang=en#saas) illustrates the access rules with fictional records. I have yet to implement the backend.
+I designed a shared CRM for sales teams based on my own experience following up with customers. I used the same contact number in two companies to explain why I would check membership in the API. I documented a proposed JavaScript interface, a Spring Boot REST API and JWT authentication. My [browser demo](https://cleitonsaturninodossantos.github.io/?lang=en#saas) illustrates the access rules with fictional records. A local Python model tests access to the two sample records. The Spring Boot backend is still a proposal.
 
 ---
 
